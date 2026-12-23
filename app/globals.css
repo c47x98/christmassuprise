@@ -1,0 +1,428 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-nunito), var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-wenkai), 'Kaiti TC', 'DFKai-SB', serif;
+
+  --color-snow: var(--snow);
+  --color-mint: var(--mint);
+  --color-gold: var(--gold);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: #b9161f;
+  --foreground: #3d070b;
+  --card: #fff8ec;
+  --card-foreground: #3d070b;
+  --popover: #fff8ec;
+  --popover-foreground: #3d070b;
+  --primary: #c1121f;
+  --primary-foreground: #fff8ec;
+  --secondary: #1d7a46;
+  --secondary-foreground: #fff8ec;
+  --muted: #f5e9d4;
+  --muted-foreground: #6b3a3d;
+  --accent: #f4b324;
+  --accent-foreground: #3d070b;
+  --destructive: #c1121f;
+  --border: #f4b324;
+  --input: #f5e9d4;
+  --ring: #f4b324;
+  --radius: 0.75rem;
+  --snow: #fff8ec;
+  --gold: #f4b324;
+  --mint: #d6eee3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* ---------- Scene ---------- */
+
+.stage {
+  /* Cover the viewport, but never crop so tightly that the tree is cut off on tall screens. */
+  width: min(max(100vw, 177.78dvh), 260vw);
+  aspect-ratio: 16 / 9;
+}
+
+.art-layer {
+  background-image: url('/images/christmas-tree.jpg');
+  background-size: 100% 100%;
+  will-change: transform;
+}
+
+.glow-gold {
+  background: radial-gradient(circle, rgb(255 226 140 / 0.85) 0%, rgb(244 179 36 / 0.35) 35%, transparent 70%);
+  mix-blend-mode: screen;
+  aspect-ratio: 1;
+  height: auto !important;
+}
+
+.glow-gold-strong {
+  background: radial-gradient(circle, rgb(255 244 200 / 0.95) 0%, rgb(255 210 90 / 0.55) 25%, rgb(244 179 36 / 0.2) 50%, transparent 70%);
+  mix-blend-mode: screen;
+  aspect-ratio: 1;
+  height: auto !important;
+}
+
+.star-rays {
+  background: repeating-conic-gradient(from 0deg, rgb(255 230 150 / 0.35) 0deg 6deg, transparent 6deg 30deg);
+  mask-image: radial-gradient(circle, black 15%, transparent 68%);
+  mix-blend-mode: screen;
+  border-radius: 9999px;
+}
+
+.light-bulb {
+  aspect-ratio: 1;
+  height: auto !important;
+  mix-blend-mode: screen;
+}
+.light-warm {
+  background: radial-gradient(circle, #fff8ec 0%, rgb(255 120 90 / 0.8) 30%, transparent 70%);
+}
+.light-gold {
+  background: radial-gradient(circle, #fff8ec 0%, rgb(244 179 36 / 0.85) 30%, transparent 70%);
+}
+.light-white {
+  background: radial-gradient(circle, #ffffff 0%, rgb(255 248 236 / 0.8) 30%, transparent 70%);
+}
+
+.snowflake {
+  filter: blur(0.5px);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.blizzard {
+  animation: hint-in 0.6s ease-out both;
+}
+
+.snow-toggle {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.3s ease;
+}
+.snow-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+.snow-toggle[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px rgb(255 248 236 / 0.35), 0 0 24px rgb(255 248 236 / 0.6);
+}
+.snow-toggle[aria-pressed='true'] .snow-icon {
+  animation: spin-slow 6s linear infinite;
+}
+
+.gift-button {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  outline: none;
+}
+.gift-button:hover,
+.gift-button:focus-visible {
+  transform: scale(1.09) translateY(-1%);
+  filter: drop-shadow(0 0 0.6vw rgb(255 220 120 / 0.95)) drop-shadow(0 0 1.6vw rgb(244 179 36 / 0.6));
+  z-index: 10;
+}
+.gift-button:active {
+  transform: scale(1.02);
+}
+.gift-button:hover .animate-gift,
+.gift-button:focus-visible .animate-gift {
+  animation-name: gift-wiggle;
+  animation-duration: 0.6s;
+}
+
+.burst-spark {
+  width: 0.7vw;
+  height: 0.7vw;
+  min-width: 6px;
+  min-height: 6px;
+  margin: -3px;
+  background: radial-gradient(circle, #fff8ec 0%, #f4b324 60%, transparent 75%);
+  animation: burst 1s ease-out forwards;
+}
+
+.hint {
+  animation: hint-in 1s ease-out 1.2s both, hint-bob 2.4s ease-in-out 2.2s infinite;
+}
+
+.animate-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+.animate-star-glow { animation: star-glow 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
+.animate-star-pulse { animation: star-pulse 3s ease-in-out infinite; }
+.animate-ornament { animation: ornament 3.2s ease-in-out infinite; }
+.animate-sway { animation: sway 5s ease-in-out infinite; }
+.animate-blink { animation: blink 1.5s ease-in-out infinite; }
+.animate-gift { animation: gift-breathe 2.8s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes star-glow {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes star-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.12) rotate(4deg); }
+}
+@keyframes ornament {
+  0%, 100% { transform: scale(1.08) rotate(-7deg); }
+  50% { transform: scale(1.08) rotate(7deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: scale(1.04) rotate(-2.5deg); }
+  50% { transform: scale(1.04) rotate(2.5deg); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes gift-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes gift-wiggle {
+  0%, 100% { transform: scale(1.03) rotate(0deg); }
+  25% { transform: scale(1.03) rotate(-3deg); }
+  75% { transform: scale(1.03) rotate(3deg); }
+}
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -2vh, 0); }
+  50% { transform: translate3d(var(--drift), 50vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+@keyframes burst {
+  0% { transform: rotate(var(--angle)) translateX(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateX(7vw) scale(0.2); opacity: 0; }
+}
+@keyframes hint-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ---------- Magic transition ---------- */
+
+.magic-wash {
+  background: radial-gradient(circle at var(--ox) var(--oy), #fff8ec 0%, var(--mint) 45%);
+  clip-path: circle(0 at var(--ox) var(--oy));
+  animation: wash-in 1s cubic-bezier(0.6, 0, 0.4, 1) 0.5s forwards;
+}
+.magic-wash-out {
+  clip-path: circle(150vmax at var(--ox) var(--oy));
+  animation: fade-out 0.9s ease-out 0.25s forwards;
+}
+.magic-flash {
+  background: radial-gradient(circle at var(--ox) var(--oy), rgb(255 248 236 / 0.95) 0%, rgb(244 179 36 / 0.45) 12%, transparent 35%);
+  opacity: 0;
+  animation: flash 0.9s ease-out forwards;
+}
+.magic-particle {
+  opacity: 0;
+  animation: magic-fly 1.35s cubic-bezier(0.18, 0.85, 0.25, 1.1) forwards;
+}
+.magic-spin {
+  animation-name: spin-slow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.magic-vanish {
+  animation: magic-vanish 0.7s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.drop-shadow-glow {
+  filter: drop-shadow(0 0 6px rgb(255 226 140 / 0.9));
+}
+.magic-sparkle {
+  background: radial-gradient(circle, #ffffff 0%, rgb(255 226 140 / 0.9) 35%, transparent 70%);
+}
+.magic-ball {
+  box-shadow: inset -0.25em -0.25em 0.5em rgb(0 0 0 / 0.25), 0 0 10px rgb(255 226 140 / 0.6);
+}
+.magic-ball-red { background: radial-gradient(circle at 35% 30%, #ff8a8f, var(--primary) 60%); }
+.magic-ball-gold { background: radial-gradient(circle at 35% 30%, #fff0bf, var(--gold) 60%); }
+.magic-ball-green { background: radial-gradient(circle at 35% 30%, #8fe0b0, var(--secondary) 60%); }
+
+@keyframes wash-in {
+  to { clip-path: circle(150vmax at var(--ox) var(--oy)); }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes flash {
+  0% { opacity: 0; transform: scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes magic-fly {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0) rotate(0deg); }
+  12% { opacity: 1; }
+  75% { opacity: 1; transform: translate(0, 0) scale(1.15) rotate(var(--rot)); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--rot)); }
+}
+@keyframes magic-vanish {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  30% { transform: scale(1.25) rotate(40deg); opacity: 1; }
+  100% { transform: scale(0) rotate(220deg); opacity: 0; }
+}
+
+/* ---------- Letter page ---------- */
+
+.letter-frame {
+  width: min(100vw, 520px);
+  aspect-ratio: 1080 / 2340;
+  background: url('/images/letter-backdrop.jpg') center / 100% 100% no-repeat;
+  animation: frame-in 1s ease-out both;
+}
+.parchment {
+  background:
+    radial-gradient(ellipse at 25% 15%, rgb(255 255 255 / 0.55), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgb(170 120 60 / 0.2), transparent 50%),
+    radial-gradient(ellipse at 10% 85%, rgb(170 120 60 / 0.12), transparent 40%),
+    var(--muted);
+  border-radius: 4px 10px 6px 12px;
+  box-shadow:
+    inset 0 0 36px rgb(150 100 40 / 0.35),
+    inset 0 0 4px rgb(150 100 40 / 0.4),
+    0 22px 40px -16px rgb(20 70 45 / 0.55);
+  transform-origin: top center;
+  animation: unfurl 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  scrollbar-width: thin;
+}
+.parchment::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgb(193 18 31 / 0.25);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.letter-line {
+  animation: line-in 0.8s ease-out both;
+}
+  .letter-photo {
+  rotate: -3deg;
+  box-shadow: 0 6px 16px rgb(61 7 11 / 0.25);
+  animation: seal-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+.back-button {
+  animation: hint-in 0.6s ease-out 2.4s both;
+  transition: transform 0.25s ease;
+}
+  .back-button:hover {
+  transform: translateX(-2px);
+  }
+  .letter-bokeh {
+  background: radial-gradient(circle, rgb(255 236 160 / 0.95) 0%, rgb(255 214 102 / 0.55) 35%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: bokeh-pulse 3s ease-in-out infinite;
+  }
+  .letter-star-glow {
+  background: radial-gradient(circle, rgb(255 240 170 / 0.9) 0%, rgb(255 200 60 / 0.45) 30%, transparent 65%);
+  mix-blend-mode: screen;
+  animation: star-pulse 2.2s ease-in-out infinite;
+  }
+  .letter-sparkle {
+  filter: drop-shadow(0 0 4px rgb(255 214 102 / 0.95));
+  animation: sparkle-float 4s ease-in-out infinite;
+  }
+  @keyframes bokeh-pulse {
+  0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.8); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  }
+  @keyframes star-pulse {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(20deg); }
+  }
+  @keyframes sparkle-float {
+  0%, 100% { opacity: 0; transform: translateY(6px) scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: translateY(-8px) scale(1) rotate(90deg); }
+  }
+
+@keyframes frame-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes unfurl {
+  0% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-12px) rotate(-1deg); }
+  30% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0) rotate(-1deg); }
+}
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes seal-pop {
+  from { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-particle,
+  .magic-flash { display: none; }
+  .letter-frame,
+  .parchment,
+  .letter-line,
+  .letter-photo,
+  .back-button {
+    animation: none !important;
+  }
+
+  .snowflake,
+  .letter-bokeh,
+  .letter-star-glow,
+  .letter-sparkle,
+  .animate-twinkle,
+  .animate-star-glow,
+  .animate-spin-slow,
+  .animate-star-pulse,
+  .animate-ornament,
+  .animate-sway,
+  .animate-blink,
+  .animate-gift,
+  .hint {
+    animation: none !important;
+  }
+  .snowflake { display: none; }
+}
